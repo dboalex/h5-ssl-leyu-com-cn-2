@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>乐鱼体育 · 持续关注</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #f7f8fc;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.6;
+      color: #1f2937;
+    }
+
+    /* 深色头图 */
+    .hero {
+      background: linear-gradient(145deg, #0b1120 0%, #1c263a 100%);
+      padding: 4rem 1.5rem 3.5rem;
+      text-align: center;
+      color: #e2e8f0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      top: -30%;
+      right: -15%;
+      width: 300px;
+      height: 300px;
+      background: rgba(99, 142, 255, 0.06);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero h1 {
+      font-size: 2.2rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      margin-bottom: 0.6rem;
+      color: #f0f4ff;
+    }
+
+    .hero p {
+      max-width: 600px;
+      margin: 0 auto 1.2rem;
+      font-size: 1.1rem;
+      color: #b0bed9;
+    }
+
+    .hero .badge {
+      display: inline-block;
+      background: rgba(99, 142, 255, 0.15);
+      border: 1px solid #3f5f99;
+      border-radius: 40px;
+      padding: 0.3rem 1.2rem;
+      font-size: 0.85rem;
+      color: #b8cbff;
+      margin-top: 0.2rem;
+    }
+
+    /* 卡片区容器 */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 3rem;
+    }
+
+    .section-title {
+      font-size: 1.6rem;
+      font-weight: 500;
+      margin-bottom: 1.8rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 3px solid #d2d9f0;
+      color: #1f2a41;
+    }
+
+    .section-title span {
+      color: #3170e0;
+      font-weight: 600;
+    }
+
+    /* 信息卡片网格 */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.8rem;
+      margin-bottom: 3rem;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 2rem 1.5rem 1.6rem;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+      transition: all 0.2s ease;
+      border: 1px solid #edf0f7;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 30px rgba(25, 48, 120, 0.08);
+      border-color: #becbeb;
+    }
+
+    .card .icon {
+      font-size: 2rem;
+      margin-bottom: 0.4rem;
+      display: inline-block;
+    }
+
+    .card h3 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 0.6rem;
+      color: #121c34;
+    }
+
+    .card p {
+      color: #3d4b62;
+      font-size: 0.98rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .card ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .card li {
+      padding: 0.3rem 0;
+      color: #2f3d58;
+      font-size: 0.95rem;
+      border-bottom: 1px dashed #e5eaf3;
+    }
+
+    .card li:last-child {
+      border-bottom: none;
+    }
+
+    .card li::before {
+      content: "· ";
+      color: #4b7be8;
+      font-weight: 700;
+    }
+
+    /* 人群适应卡片 */
+    .audience-flex {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem 1.8rem;
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 1.8rem 2rem;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.02);
+      margin-bottom: 2.8rem;
+      border: 1px solid #e9edf6;
+    }
+
+    .audience-item {
+      flex: 1 0 180px;
+    }
+
+    .audience-item h4 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #0e1a2e;
+      margin-bottom: 0.3rem;
+      letter-spacing: 0.3px;
+    }
+
+    .audience-item p {
+      font-size: 0.92rem;
+      color: #43516a;
+    }
+
+    .tag {
+      display: inline-block;
+      background: #eef2fc;
+      padding: 0.2rem 0.9rem;
+      border-radius: 40px;
+      color: #1f3b70;
+      font-size: 0.8rem;
+      margin-top: 0.3rem;
+    }
+
+    /* 自然链接段落 */
+    .link-paragraph {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 2rem 2.2rem;
+      margin: 2rem 0 1.5rem;
+      border: 1px solid #e5eaf3;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.02);
+      font-size: 1.02rem;
+      color: #1c2a40;
+    }
+
+    .link-paragraph a {
+      color: #2260d9;
+      text-decoration: none;
+      font-weight: 600;
+      border-bottom: 2px solid #b4c9fa;
+      transition: border-color 0.15s;
+    }
+
+    .link-paragraph a:hover {
+      border-bottom-color: #2260d9;
+    }
+
+    .faq-summary {
+      margin-top: 2.5rem;
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 1.6rem 2rem;
+      border: 1px solid #e1e8f2;
+    }
+
+    .faq-summary details {
+      margin-bottom: 0.7rem;
+      padding: 0.4rem 0;
+      border-bottom: 1px solid #eef1f9;
+    }
+
+    .faq-summary summary {
+      font-weight: 500;
+      color: #192940;
+      cursor: pointer;
+      padding: 0.2rem 0;
+    }
+
+    .faq-summary details p {
+      margin-top: 0.5rem;
+      padding-left: 0.3rem;
+      color: #3b4b62;
+      font-size: 0.95rem;
+    }
+
+    .note-line {
+      text-align: center;
+      margin: 2rem 0 0.5rem;
+      font-size: 0.9rem;
+      color: #5a6b84;
+    }
+
+    .note-line a {
+      color: #305cc5;
+      text-decoration: none;
+      border-bottom: 1px dashed #b7cbf5;
+    }
+
+    .note-line a:hover {
+      border-bottom-style: solid;
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 {
+        font-size: 1.7rem;
+      }
+      .hero {
+        padding: 2.8rem 1rem 2.5rem;
+      }
+      .container {
+        padding: 1.5rem 1rem 2rem;
+      }
+      .card-grid {
+        gap: 1.2rem;
+      }
+      .audience-flex {
+        padding: 1.2rem 1.2rem;
+      }
+      .link-paragraph {
+        padding: 1.4rem 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 深色头图：再次访问 / 收藏的温和邀请 -->
+  <section class="hero">
+    <h1>熟悉的节奏，常回来看看</h1>
+    <p>不需要反复寻找，把真正合拍的地方留在收藏夹。这里始终是那个让你感到自在的角落。</p>
+    <span class="badge">✦ 持续关注 · 乐鱼体育</span>
+  </section>
+
+  <div class="container">
+
+    <!-- 主视觉卡片区：用途/场景 -->
+    <h2 class="section-title">用得上 · <span>常常回来</span></h2>
+    <div class="card-grid">
+      <div class="card">
+        <div class="icon">📌</div>
+        <h3>收藏即连接</h3>
+        <p>把链接留在手边，下次想回来时不必从头搜索。浏览记录、赛事回顾、个人偏好，都安静地留在原处。</p>
+        <ul>
+          <li>快速回到上次停留的频道</li>
+          <li>个人关注列表同步保存</li>
+          <li>页面状态保持连贯</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="icon">🔁</div>
+        <h3>回访的理由</h3>
+        <p>内容持续更新，但界面始终友好。没有冗余的跳转，熟悉的结构让你每次回来都像从没离开过。</p>
+        <ul>
+          <li>赛程预告与历史记录并存</li>
+          <li>推荐内容根据兴趣微调</li>
+          <li>深色/浅色模式自由切换</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="icon">🧭</div>
+        <h3>信息不丢失</h3>
+        <p>无论隔了多久，再次访问时数据依然在。收藏夹、浏览足迹、自定义设置——它们值得被记住。</p>
+        <ul>
+          <li>云端同步，多设备无感衔接</li>
+          <li>书签栏一键直达</li>
+          <li>更新日志可回溯</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 适合人群（用卡片式嵌入） -->
+    <h2 class="section-title">谁在持续关注 · <span>人群画像</span></h2>
+    <div class="audience-flex">
+      <div class="audience-item">
+        <h4>⚙️ 轻度爱好者</h4>
+        <p>偶尔打开，但希望每次都能快速进入状态，不需要重新适应。</p>
+        <span class="tag">碎片时间</span>
+      </div>
+      <div class="audience-item">
+        <h4>📋 信息整理者</h4>
+        <p>习惯把常用平台固定下来，用收藏夹构建自己的信息网络。</p>
+        <span class="tag">收藏习惯</span>
+      </div>
+      <div class="audience-item">
+        <h4>🏟️ 长期关注者</h4>
+        <p>对某个领域保持兴趣，不定期回来刷新内容，看重稳定和连贯。</p>
+        <span class="tag">持续关注</span>
+      </div>
+      <div class="audience-item">
+        <h4>🧩 体验优先者</h4>
+        <p>界面干净、跳转直接、不打断思路，愿意为流畅感再次访问。</p>
+        <span class="tag">细节控</span>
+      </div>
+    </div>
+
+    <!-- 自然链接段落：嵌入乐鱼体育，无点击诱导 -->
+    <div class="link-paragraph">
+      <p>如果你早已把 <a href="https://h5-ssl-leyu.com.cn">乐鱼体育</a> 加入书签，那说明我们想的一样——好的去处值得反复停留。从赛程跟踪到个人记录，再到每次打开时熟悉的布局，这些细节构成了持续关注的理由。不必刻意记忆，当你想起来的时候，它就在那里。</p>
+      <p style="margin-top: 0.8rem;">偶尔回来看看，页面加载如常，内容又有了新的痕迹。这种「一直在」的感觉，就是收藏夹存在的意义。</p>
+    </div>
+
+    <!-- FAQ 摘要（轻量，不作过度承诺） -->
+    <div class="faq-summary">
+      <details>
+        <summary>为什么建议保留书签？</summary>
+        <p>书签是互联网上最朴素的“记得”。不需要密码或登录，点一下就能回到上次离开的地方。对于经常访问的站点，书签比搜索引擎更快、更直接。</p>
+      </details>
+      <details>
+        <summary>再次访问时数据会丢失吗？</summary>
+        <p>大部分配置和浏览记录会关联设备或账户存储，一般不会主动清除。当然，不同浏览器清理缓存时可能会影响本地数据，建议定期同步或留意保存。</p>
+      </details>
+      <details>
+        <summary>页面风格和个人偏好可以调整吗？</summary>
+        <p>现在很多站点都支持显示模式切换（如深色/浅色）、字号调整等。具体可查看页面右下角或设置面板，按自己习惯微调即可。</p>
+      </details>
+    </div>
+
+    <div class="note-line">
+      <span>如果你已经读到这儿，不妨顺手把 <a href="https://h5-ssl-leyu.com.cn">乐鱼体育</a> 放进收藏夹——下次再来时会更从容。</span>
+    </div>
+
+  </div>
+
+</body>
+</html>
