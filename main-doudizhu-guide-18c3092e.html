@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>再回·斗地主 | 产品说明</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background: #f0f1f3;
+      color: #2c2c2e;
+      line-height: 1.65;
+      padding: 2rem 1.2rem;
+    }
+    .page {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    /* hero 区 */
+    .hero {
+      background: #ffffffec;
+      border-radius: 28px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.04), 0 1px 3px rgba(0,0,0,0.03);
+      padding: 2.5rem 2rem 2rem;
+      margin-bottom: 2.2rem;
+      border: 1px solid #e2e4e8;
+      transition: box-shadow 0.2s;
+    }
+    .hero:hover {
+      box-shadow: 0 8px 22px rgba(0,0,0,0.06);
+    }
+    .hero h1 {
+      font-size: 2.1rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.6rem;
+      color: #1f1f22;
+    }
+    .hero .sub {
+      font-size: 1.05rem;
+      color: #585a5e;
+      max-width: 70%;
+      margin-bottom: 1.5rem;
+      border-left: 3px solid #b0b4bc;
+      padding-left: 1rem;
+    }
+    .hero p {
+      font-size: 0.98rem;
+      color: #3f4145;
+      margin-top: 0.6rem;
+    }
+
+    /* 卡片网格 */
+    .card-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-bottom: 2.2rem;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 24px;
+      border: 1px solid #e6e8ec;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.02), 0 1px 2px rgba(0,0,0,0.02);
+      padding: 1.6rem 1.5rem;
+      transition: all 0.15s ease;
+    }
+    .card:hover {
+      box-shadow: 0 6px 16px rgba(0,0,0,0.05);
+      border-color: #d0d4dc;
+    }
+    .card h3 {
+      font-size: 1.2rem;
+      font-weight: 500;
+      margin-bottom: 0.7rem;
+      color: #1d1e21;
+      letter-spacing: -0.01em;
+    }
+    .card p, .card li {
+      font-size: 0.92rem;
+      color: #3d3f44;
+    }
+    .card ul {
+      list-style: none;
+      padding-left: 0;
+    }
+    .card li {
+      margin-bottom: 0.4rem;
+      padding-left: 1.2rem;
+      position: relative;
+    }
+    .card li::before {
+      content: "·";
+      position: absolute;
+      left: 0.2rem;
+      color: #8f939b;
+      font-weight: 600;
+    }
+
+    /* 单列卡片（全宽） */
+    .card-full {
+      background: #ffffff;
+      border-radius: 24px;
+      border: 1px solid #e6e8ec;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+      padding: 1.6rem 1.8rem;
+      margin-bottom: 1.8rem;
+    }
+    .card-full h3 {
+      font-size: 1.15rem;
+      font-weight: 500;
+      margin-bottom: 0.7rem;
+      color: #1b1c1f;
+    }
+    .card-full p {
+      font-size: 0.94rem;
+      color: #3b3d42;
+    }
+
+    /* 提示 / FAQ 摘要 */
+    .note-box {
+      background: #f7f8fa;
+      border-radius: 20px;
+      padding: 1.3rem 1.8rem;
+      border-left: 4px solid #b5bac3;
+      margin: 1.8rem 0 2.2rem;
+      font-size: 0.92rem;
+      color: #3a3c41;
+    }
+    .note-box strong {
+      font-weight: 500;
+      color: #1d1f23;
+    }
+
+    /* 链接样式 */
+    a {
+      color: #32658c;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+      text-decoration-color: #bcc6d0;
+      transition: text-decoration-color 0.15s, color 0.15s;
+    }
+    a:hover {
+      color: #1b4b6e;
+      text-decoration-color: #1b4b6e;
+    }
+
+    /* 页脚 */
+    .footer {
+      border-top: 1px solid #dde0e5;
+      padding-top: 1.8rem;
+      margin-top: 1.2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: #6c7078;
+    }
+    .footer span {
+      opacity: 0.7;
+    }
+
+    /* 响应式 */
+    @media (max-width: 680px) {
+      body { padding: 1.2rem 0.9rem; }
+      .hero { padding: 1.8rem 1.2rem; }
+      .hero h1 { font-size: 1.6rem; }
+      .hero .sub { max-width: 100%; font-size: 0.95rem; }
+      .card-grid { grid-template-columns: 1fr; gap: 1rem; }
+      .card, .card-full { padding: 1.3rem 1.1rem; }
+      .note-box { padding: 1rem 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- hero -->
+  <div class="hero">
+    <h1>再回来看看 · 斗地主</h1>
+    <div class="sub">不是新鲜事，但值得重新熟悉</div>
+    <p>
+      有些东西，隔段时间再碰，反而更有意思。假如你之前浅尝过、或者只是听说过，现在重新打开 <a href="https://main-doudizhu.com">斗地主</a>，
+      可能比第一次更顺手。页面没有太多花哨，但该有的牌局、节奏、反馈都摆在那里。
+    </p>
+  </div>
+
+  <!-- 两列卡片 -->
+  <div class="card-grid">
+    <div class="card">
+      <h3>几个你会在意的点</h3>
+      <ul>
+        <li>出牌响应快，不拖沓，每轮思考时间充裕</li>
+        <li>叫分、加倍、炸弹——规则清晰，没有隐藏机制</li>
+        <li>牌面显示利落，花色和点数一目了然</li>
+        <li>下家、对家、底牌——位置感自然</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>使用场景建议</h3>
+      <ul>
+        <li>午休时来一局，不费神但能转换注意力</li>
+        <li>等人、排队、通勤短间隙，一局正好</li>
+        <li>想试试不同策略：保守抢地主 vs 激进加倍</li>
+        <li>偶尔回味经典三人局，不需要下载额外东西</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 单卡片：亮点再谈 -->
+  <div class="card-full">
+    <h3>为什么值得再次收藏</h3>
+    <p>
+      很多棋牌页面做着做着就塞满广告或复杂活动。<a href="https://main-doudizhu.com">斗地主</a> 保持了相对克制的界面：
+      没有浮夸特效，没有弹窗干扰。牌局结束快速复盘，输赢直观。
+      如果你习惯用浏览器直接玩，这个页面可以留在书签里，偶尔翻出来打两轮，不会觉得陌生。
+    </p>
+  </div>
+
+  <!-- 提示 / 可信但克制的说明 -->
+  <div class="note-box">
+    <strong>一点说明：</strong> 这是一个在线牌局页面，不涉及真实货币、充值或实物奖励。
+    账号非必需，打开即玩。游戏过程由系统自动匹配或本地模拟，胜负仅供娱乐。
+    如果页面加载后未出现牌桌，可以检查网络或刷新一次，多数情况能正常开始。
+  </div>
+
+  <!-- FAQ 摘要 (单列简洁) -->
+  <div class="card-full" style="margin-bottom:0;">
+    <h3>常见疑问 · 简短回答</h3>
+    <p>
+      <strong>需要注册吗？</strong> 不强制，直接进入就能开始。<br>
+      <strong>手机和电脑都能用？</strong> 页面做了基础适配，横竖屏都能操作，但建议在宽度 360px 以上的设备上使用。<br>
+      <strong>牌局记录能保存吗？</strong> 当前版本不保留历史，打完即清，适合随开随玩。<br>
+      <strong>为什么会卡住？</strong> 偶尔网络波动会导致等待，刷新页面即可恢复当前牌局。
+    </p>
+  </div>
+
+  <!-- 页脚 -->
+  <div class="footer">
+    <span>不定期更新 · 保持简单</span>
+    <span>内容仅作说明，实际以页面表现为准</span>
+  </div>
+
+</div>
+</body>
+</html>
