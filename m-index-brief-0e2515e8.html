@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>1xbet · 产品概览与稳定说明</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #f5f9fe;
+            color: #1f2a3a;
+            line-height: 1.6;
+            padding: 1.25rem 1rem 3rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .page {
+            max-width: 780px;
+            width: 100%;
+        }
+
+        /* 蓝绿色点缀体系 */
+        .accent-badge {
+            display: inline-block;
+            background: #0d7377;
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            padding: 0.2rem 0.75rem;
+            border-radius: 20px;
+            margin-bottom: 0.6rem;
+        }
+
+        /* hero */
+        .hero {
+            background: linear-gradient(145deg, #e7f3f0 0%, #d4e8e3 100%);
+            border-radius: 32px;
+            padding: 2.5rem 1.8rem 2rem;
+            margin-bottom: 2.2rem;
+            box-shadow: 0 8px 18px -8px rgba(13, 115, 119, 0.12);
+            position: relative;
+        }
+        .hero h1 {
+            font-size: 2.2rem;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+            color: #0c3b3c;
+            margin-bottom: 0.75rem;
+            line-height: 1.2;
+        }
+        .hero p {
+            font-size: 1.15rem;
+            color: #1f3d3e;
+            max-width: 600px;
+            margin-bottom: 1.4rem;
+            font-weight: 400;
+        }
+        .hero .link-sentence {
+            background: white;
+            display: inline-block;
+            padding: 0.6rem 1.2rem 0.6rem 1.5rem;
+            border-radius: 60px;
+            box-shadow: 0 4px 8px rgba(0,30,30,0.05);
+            font-size: 0.98rem;
+            color: #1a3a3a;
+        }
+        .hero .link-sentence a {
+            color: #0b6b6f;
+            font-weight: 600;
+            text-decoration: none;
+            border-bottom: 2px solid rgba(13, 115, 119, 0.25);
+            transition: border-color 0.2s;
+        }
+        .hero .link-sentence a:hover {
+            border-bottom-color: #0d7377;
+        }
+
+        /* 卡片网格 */
+        .card-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 2.2rem;
+        }
+        .card {
+            background: white;
+            border-radius: 24px;
+            padding: 1.6rem 1.2rem 1.4rem;
+            box-shadow: 0 4px 12px rgba(0, 20, 20, 0.04);
+            border: 1px solid #e1edea;
+            transition: box-shadow 0.2s, transform 0.15s;
+        }
+        .card:hover {
+            box-shadow: 0 10px 20px -8px rgba(13, 115, 119, 0.15);
+            transform: translateY(-2px);
+        }
+        .card .emoji-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+        .card h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #0b3f40;
+            margin-bottom: 0.4rem;
+            letter-spacing: -0.2px;
+        }
+        .card p {
+            font-size: 0.94rem;
+            color: #2d4141;
+            opacity: 0.88;
+        }
+
+        /* 使用场景块 */
+        .scenario-section {
+            background: #ffffffd6;
+            backdrop-filter: blur(2px);
+            border-radius: 28px;
+            padding: 1.8rem 1.6rem;
+            margin-bottom: 2rem;
+            border: 1px solid #d7e6e2;
+        }
+        .scenario-section h2 {
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: #0a4547;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+        .scenario-section ul {
+            list-style: none;
+            padding: 0;
+        }
+        .scenario-section li {
+            padding: 0.7rem 0 0.7rem 0.9rem;
+            border-left: 3px solid #0d7377;
+            margin-bottom: 0.6rem;
+            background: #f7fcfb;
+            border-radius: 0 12px 12px 0;
+            font-size: 0.98rem;
+            color: #1c3636;
+        }
+        .scenario-section li strong {
+            color: #0a5457;
+        }
+
+        /* FAQ 摘要 */
+        .faq-mini {
+            background: #f2f9f7;
+            border-radius: 28px;
+            padding: 1.8rem 1.6rem 1.6rem;
+            margin-bottom: 2rem;
+        }
+        .faq-mini h2 {
+            font-size: 1.35rem;
+            font-weight: 500;
+            color: #054244;
+            margin-bottom: 1.2rem;
+        }
+        .faq-item {
+            margin-bottom: 1rem;
+            border-bottom: 1px dashed #c3dbd6;
+            padding-bottom: 0.9rem;
+        }
+        .faq-item:last-child {
+            border-bottom: 0;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        .faq-item .q {
+            font-weight: 600;
+            color: #0a4f52;
+            display: block;
+            margin-bottom: 0.2rem;
+            font-size: 0.98rem;
+        }
+        .faq-item .a {
+            font-size: 0.92rem;
+            color: #2b4646;
+        }
+
+        /* 提示条 */
+        .tip-note {
+            background: #e5f2ef;
+            border-radius: 40px;
+            padding: 1rem 1.6rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+            font-size: 0.95rem;
+            color: #144b4b;
+            margin-bottom: 1.5rem;
+            border-left: 6px solid #0d7377;
+        }
+        .tip-note span {
+            font-weight: 500;
+        }
+
+        .footer-note {
+            text-align: center;
+            font-size: 0.8rem;
+            color: #607b7a;
+            padding-top: 1.5rem;
+            border-top: 1px solid #d2e3df;
+            margin-top: 1.8rem;
+        }
+
+        /* 响应式 */
+        @media (max-width: 500px) {
+            body {
+                padding: 0.8rem 0.6rem 2.5rem;
+            }
+            .hero {
+                padding: 2rem 1.2rem 1.6rem;
+            }
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            .card-grid {
+                grid-template-columns: 1fr;
+                gap: 0.9rem;
+            }
+            .scenario-section, .faq-mini {
+                padding: 1.4rem 1.1rem;
+            }
+            .hero .link-sentence {
+                font-size: 0.92rem;
+                padding: 0.5rem 1rem 0.5rem 1.2rem;
+            }
+        }
+
+        @media (min-width: 780px) {
+            .card-grid {
+                gap: 1.2rem;
+            }
+            .card {
+                padding: 1.8rem 1.6rem 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+
+    <!-- Hero 区：摘要 + 稳定入口说明 -->
+    <div class="hero">
+        <div class="accent-badge">产品概要 · 稳定入口</div>
+        <h1>1xbet 平台说明</h1>
+        <p>一个整合了体育赛事、数字娱乐与实时交互的综合性界面。页面结构清晰，强调访问的连续性与入口稳定性。</p>
+        <div class="link-sentence">
+            📎 常用访问地址为 <a href="https://m-index-1xbet.com">1xbet</a> ，建议添加书签以便快速返回。
+        </div>
+    </div>
+
+    <!-- 网格卡片：亮点 / 特性 -->
+    <div class="card-grid">
+        <div class="card">
+            <span class="emoji-icon">🧭</span>
+            <h3>直达入口</h3>
+            <p>主域名长期维护，移动端适配良好，减少跳转损耗。适合日常查看赛况与内容更新。</p>
+        </div>
+        <div class="card">
+            <span class="emoji-icon">📊</span>
+            <h3>信息结构</h3>
+            <p>模块分区直观，赛事、数据、动态一目了然。网格化布局降低了浏览疲劳，操作路径较短。</p>
+        </div>
+        <div class="card">
+            <span class="emoji-icon">⚙️</span>
+            <h3>轻量体验</h3>
+            <p>页面加载优先，不堆积冗余脚本。基础功能在主流浏览器上均可流畅运行，减少等待。</p>
+        </div>
+        <div class="card">
+            <span class="emoji-icon">🔄</span>
+            <h3>持续更新</h3>
+            <p>内容与数据接口保持活跃，页面根据使用反馈定期微调，维持信息时效性。</p>
+        </div>
+    </div>
+
+    <!-- 使用场景 / 建议 -->
+    <div class="scenario-section">
+        <h2>📌 使用建议</h2>
+        <ul>
+            <li><strong>日常浏览</strong> — 直接通过浏览器打开 <a href="https://m-index-1xbet.com" style="color:#0b6b6f; text-decoration: underline; text-underline-offset: 3px;">1xbet</a> 即可进入主界面，建议使用 Wi-Fi 或稳定的移动网络。</li>
+            <li><strong>快速查阅</strong> — 将页面添加到主屏幕（iOS Safari / 安卓 Chrome），可减少输入步骤。</li>
+            <li><strong>环境参考</strong> — 若遇到加载延迟，可尝试刷新或稍后重试；页面本身已针对多数地区网络做过基础优化。</li>
+            <li><strong>信息识别</strong> — 请以页面内实时显示的数据为准，不要轻信非官方渠道的截图或转述。</li>
+        </ul>
+    </div>
+
+    <!-- FAQ 摘要（可信但克制的说明） -->
+    <div class="faq-mini">
+        <h2>❓ 常见理解</h2>
+        <div class="faq-item">
+            <span class="q">这个页面主要做什么？</span>
+            <span class="a">它是一个功能入口型页面，聚合了体育数据、娱乐内容及个人中心导航，适合作为每日访问的起点。</span>
+        </div>
+        <div class="faq-item">
+            <span class="q">链接稳定吗？需要频繁更换地址吗？</span>
+            <span class="a">当前使用的 <a href="https://m-index-1xbet.com" style="color:#0b6b6f; text-decoration: underline; text-underline-offset: 2px;">1xbet</a> 域名处于正常维护状态，短期内无变更计划。如遇网络波动，可稍后重试。</span>
+        </div>
+        <div class="faq-item">
+            <span class="q">移动端和电脑端体验有区别吗？</span>
+            <span class="a">页面采用响应式设计，在手机和平板上以卡片与纵向布局为主，桌面端则显示更多信息列，核心功能一致。</span>
+        </div>
+    </div>
+
+    <!-- 提示条 -->
+    <div class="tip-note">
+        <span>💡 提示</span> 认准页面结构与功能布局，避免使用来历不明的镜像或第三方封装页面。直接使用官方推荐地址最可靠。
+    </div>
+
+    <div class="footer-note">
+        — 产品说明页 · 基于公开信息整理 · 保持清晰与克制 —
+    </div>
+
+</div>
+</body>
+</html>
