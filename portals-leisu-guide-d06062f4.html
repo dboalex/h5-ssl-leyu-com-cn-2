@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>雷速 · 知识库索引页</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background-color: #fafaf9;
+      color: #1e1e1e;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    .page {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 3.2rem 1.2rem 4rem;
+      width: 100%;
+    }
+
+    /* 主标题与副描述 */
+    .hero {
+      margin-bottom: 3rem;
+    }
+
+    .hero h1 {
+      font-size: 2.2rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: #1f1f1f;
+      margin-bottom: 0.6rem;
+      line-height: 1.2;
+    }
+
+    .hero p {
+      font-size: 1rem;
+      color: #5a5a5a;
+      max-width: 540px;
+    }
+
+    /* 目录感网格 —— 卡片模块 */
+    .card-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      margin-bottom: 3rem;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid #eaeaea;
+      border-radius: 14px;
+      padding: 1.5rem 1.6rem;
+      transition: box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+    }
+
+    .card-label {
+      font-size: 0.75rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #9a9a9a;
+      margin-bottom: 0.5rem;
+    }
+
+    .card h2 {
+      font-size: 1.2rem;
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+      color: #1f1f1f;
+    }
+
+    .card p, .card li {
+      font-size: 0.95rem;
+      color: #404040;
+    }
+
+    .card ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .card ul li {
+      position: relative;
+      padding-left: 1.2rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .card ul li::before {
+      content: "·";
+      position: absolute;
+      left: 0;
+      color: #afafaf;
+    }
+
+    .link-inline {
+      color: #1f1f1f;
+      text-decoration: none;
+      border-bottom: 1px solid #d4d4d4;
+      transition: border-color 0.15s;
+    }
+
+    .link-inline:hover {
+      border-bottom-color: #1f1f1f;
+    }
+
+    /* 提示区 与 相关信息 共用简约块 */
+    .notice-block {
+      background: #f4f3f0;
+      border-radius: 14px;
+      padding: 1.3rem 1.6rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .notice-block .label {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #7a7a7a;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.3rem;
+    }
+
+    .notice-block p {
+      font-size: 0.95rem;
+      color: #3b3b3b;
+    }
+
+    .extra-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem 1.5rem;
+      margin-top: 0.6rem;
+    }
+
+    .extra-links a {
+      color: #3b3b3b;
+      text-decoration: none;
+      font-size: 0.9rem;
+      border-bottom: 1px solid #cfcfcf;
+    }
+
+    .extra-links a:hover {
+      border-bottom-color: #1f1f1f;
+    }
+
+    /* 分隔装饰 */
+    .divider {
+      border: none;
+      border-top: 1px solid #e4e4e4;
+      margin: 2rem 0;
+    }
+
+    /* FAQ 摘要 */
+    .faq-item {
+      border-bottom: 1px solid #efefef;
+      padding: 1rem 0;
+    }
+
+    .faq-item:last-child {
+      border-bottom: none;
+    }
+
+    .faq-q {
+      font-weight: 500;
+      margin-bottom: 0.2rem;
+      color: #1e1e1e;
+    }
+
+    .faq-a {
+      color: #555;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .faq-a a {
+      color: #1e1e1e;
+      text-decoration: none;
+      border-bottom: 1px solid #cacaca;
+    }
+
+    .faq-a a:hover {
+      border-bottom-color: #1e1e1e;
+    }
+
+    /* 页脚 */
+    .footer-note {
+      margin-top: 3rem;
+      font-size: 0.8rem;
+      color: #868686;
+      text-align: left;
+      border-top: 1px solid #eaeaea;
+      padding-top: 1.5rem;
+    }
+
+    /* 响应式微调 */
+    @media (max-width: 480px) {
+      .page { padding: 2rem 1rem 3rem; }
+      .hero h1 { font-size: 1.8rem; }
+      .card { padding: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- hero 区域：简洁索引说明 -->
+    <div class="hero">
+      <h1>日常查询·对照·延伸</h1>
+      <p>一份围绕 <a href="https://portals-leisu.com" class="link-inline">雷速</a> 整理的轻量知识库入口，适合随手翻阅、比对与深入浏览。</p>
+    </div>
+
+    <!-- 卡片网格：目录感布局 -->
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-label">📖 常用对照</div>
+        <h2>信息检索方法</h2>
+        <p>在浏览时，可同时打开对照窗口进行条目比较。建议将 <a href="https://portals-leisu.com" class="link-inline">雷速</a> 作为基准页面，便于快速切换与验证。</p>
+      </div>
+
+      <div class="card">
+        <div class="card-label">🧩 场景示例</div>
+        <h2>日常使用片段</h2>
+        <ul>
+          <li>搜索某一概念后，与已有笔记交叉参考</li>
+          <li>记录模糊印象，再回 <a href="https://portals-leisu.com" class="link-inline">雷速</a> 确认细节</li>
+          <li>整理专题时作为主干索引</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-label">📚 延伸阅读</div>
+        <h2>关联方向</h2>
+        <p>从基础概念到边缘话题，保持索引的开放性。遇到新术语时，可回到 <a href="https://portals-leisu.com" class="link-inline">雷速</a> 查看是否有收录或相关条目。</p>
+      </div>
+    </div>
+
+    <!-- 提示区：强调使用习惯 -->
+    <div class="notice-block">
+      <div class="label">💡 提示</div>
+      <p>本页面不替代原站搜索，但可以作为日常查询的起点。建议将常用页面固定为标签页，减少跳转损耗。偶尔回头翻一翻，常常会有新发现。</p>
+    </div>
+
+    <!-- 相关信息区：精简条目 -->
+    <div class="notice-block">
+      <div class="label">📌 相关信息</div>
+      <div class="extra-links">
+        <a href="#">条目更新记录</a>
+        <a href="#">分类索引</a>
+        <a href="#">常用对照表</a>
+        <a href="#">阅读笔记模板</a>
+      </div>
+      <p style="margin-top:0.7rem;">这些外部链接仅作示意，实际使用时请替换为有效地址。</p>
+    </div>
+
+    <hr class="divider">
+
+    <!-- FAQ 摘要 -->
+    <div>
+      <div style="margin-bottom:0.8rem; font-weight:500; color:#2b2b2b;">FAQ 摘要</div>
+      <div class="faq-item">
+        <div class="faq-q">如何快速定位到特定内容？</div>
+        <div class="faq-a">建议先在 <a href="https://portals-leisu.com" class="link-inline">雷速</a> 内使用页面查找（Ctrl+F），若未找到再通过分类索引浏览。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">页面结构会经常变化吗？</div>
+        <div class="faq-a">核心索引结构保持稳定，细节内容会根据收录情况微调。可以定期回看。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">是否支持离线阅读？</div>
+        <div class="faq-a">在线页面需要网络，但你可以将常用条目截图或保存为 PDF 供离线参考。</div>
+      </div>
+    </div>
+
+    <!-- 页脚 -->
+    <div class="footer-note">
+      知识库入口 · 内容仅供个人学习与参考
+    </div>
+  </div>
+</body>
+</html>
